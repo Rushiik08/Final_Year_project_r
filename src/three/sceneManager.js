@@ -403,7 +403,7 @@ export function createSceneManager(canvas, hotspotLayer, callbacks = {}) {
       rt.explode += (targetExplode - rt.explode) * 0.09;
       let cumulative = 0;
       const gap = GAP_BASE + rt.explode * GAP_EXTRA;
-      rt.slabs.forEach((mesh, idx) => {
+      rt.slabs.forEach((mesh) => {
         const y = cumulative + (FLOOR_H - 0.15) / 2;
         mesh.position.set(b.x, y, b.z);
         cumulative += FLOOR_H + gap;

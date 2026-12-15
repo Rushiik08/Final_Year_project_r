@@ -10,7 +10,10 @@ const SceneViewport = forwardRef(function SceneViewport(
   const wrapRef = useRef(null);
   const managerRef = useRef(null);
   const callbacksRef = useRef({ onBuildingClick, onFloorClick, onFeatureClick });
-  callbacksRef.current = { onBuildingClick, onFloorClick, onFeatureClick };
+
+  useEffect(() => {
+    callbacksRef.current = { onBuildingClick, onFloorClick, onFeatureClick };
+  }, [onBuildingClick, onFloorClick, onFeatureClick]);
 
   useImperativeHandle(ref, () => ({
     applyState: (s) => managerRef.current?.applyState(s),

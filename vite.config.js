@@ -4,5 +4,14 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: { port: 4318, host: true },
+  server: {
+    port: 4318,
+    host: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5010',
+        changeOrigin: true,
+      },
+    },
+  },
 })

@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
 import {
-  campusFeatures,
   campusMeta,
   fullRoomId,
   getBuilding,
